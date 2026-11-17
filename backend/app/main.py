@@ -13,6 +13,8 @@ from app.db import models  # registers existing SQLAlchemy models
 from app.db import ai_models  # registers additive policy/usage tables
 from app.api.routes import auth, organizations, knowledgebases, bots, documents, products, chat, conversations, assistant_settings
 
+import utils.transport
+import utils.session
 Base.metadata.create_all(ENGINE)
 app = FastAPI(title='MediRAG Alpha API', version='0.3.0')
 app.add_middleware(CORSMiddleware,
